@@ -14,7 +14,7 @@ export default function SolarSystem() {
     // =========================
     // Renderer
     // =========================
-    const renderer = new THREE.WebGLRenderer();
+    const renderer = new THREE.WebGLRenderer({antialias: true});
     renderer.setSize(window.innerWidth, window.innerHeight);
     mountNode.appendChild(renderer.domElement);
 

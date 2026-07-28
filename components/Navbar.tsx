@@ -1,6 +1,6 @@
 'use client';
 
-type View = 'solar' | 'shader';
+type View = 'solar' | 'shader' | 'canon';
 
 interface NavbarProps {
   active: View;
@@ -14,7 +14,7 @@ export default function Navbar({ active, onChange }: NavbarProps) {
       display: 'flex', gap: '1rem', padding: '0.75rem 1.5rem',
       background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)',
     }}>
-      {(['solar', 'shader'] as View[]).map((view) => (
+      {(['solar', 'shader', 'canon'] as View[]).map((view) => (
         <button
           key={view}
           onClick={() => onChange(view)}
@@ -29,7 +29,7 @@ export default function Navbar({ active, onChange }: NavbarProps) {
             transition: 'all 0.2s',
           }}
         >
-          {view === 'solar' ? 'Solar System' : 'Vertex / Fragment Shader'}
+          {view === 'solar' ? 'Solar System' : view === 'shader' ? 'Vertex / Fragment Shader' : 'Canon'}
         </button>
       ))}
     </nav>
